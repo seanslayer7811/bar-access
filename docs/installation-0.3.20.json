@@ -1,0 +1,7 @@
+{
+  "targets": {
+    "game_access.lua": "C:\\Program Files\\Beyond-All-Reason\\data\\LuaUI\\Widgets\\game_access.lua",
+    "bar_nvda_settings_ui.lua": "C:\\Program Files\\Beyond-All-Reason\\data\\LuaUI\\Config\\bar_nvda_settings_ui.lua"
+  },
+  "backup": "C:\\Program Files\\Beyond-All-Reason\\data\\BAR-NVDA-backups\\scanner-center-0.3.20-20261031-051651"
+}

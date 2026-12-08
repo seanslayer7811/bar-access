@@ -1,0 +1,7 @@
+BAR NVDA 0.3.20
+
+F1: Center camera on scanner results, off by default. Toggle with Enter or left/right. When on, Page Up/Down result navigation and Ctrl+Page Up/Down category changes centre the camera on the selected available result. Reuses the existing camera-centering path, rechecks visibility before moving, preserves scanner speech and sends no gameplay orders. Empty results do not move the camera. Home remains available for manual focus. Setting persists through the existing settings file.
+
+Replaces the previously unused Camera follows scanner focus setting with a working opt-in control. Existing queue, audio and enemy-visibility changes remain.
+
+Focused Lua 5.1 tests pass for default off, enabled forward/reverse/wrap movement, one spoken result per key, empty categories, turning off and no gameplay orders. Live game testing remains. Two installed files backed up; see installation.json. Restart BAR to load.

@@ -1,0 +1,18 @@
+BAR NVDA 0.3.21 - background awareness alerts
+
+New in-match alerts, each with an on/off switch in F1 settings (all on by default):
+- Enemy sighting: when enemy units enter your line of sight, the nearest is named with its distance from your main base, plus a count of others seen in the same eight-second window. A unit flickering at the edge of sight is not repeated for thirty seconds. Spectators get none.
+- Economy: metal or energy stalling (under five percent stored while spending exceeds income) is spoken with income and spending, at most every thirty seconds per resource. Full storage with surplus income is spoken at most every ninety seconds.
+- Idle builders: a mobile constructor or commander that becomes idle is named, at most once per three seconds overall and once per twenty seconds per unit. Factories, static builders and the first five seconds after spawn are silent.
+- Chat: public, ally and spectator messages and map markers from other players are spoken with the sender's name. Your own messages and the mod's own log lines are ignored.
+
+Other changes:
+- Z repeats the most recent alert (construction, attack, loss, sighting, economy, idle or chat).
+- T speaks the game clock.
+- Game over now says whether your team won or lost.
+- NVDA bridge: F2 now also works when the foreground window is reported as beyond-all-reason, matching the speech activation check. Its settings table matches the current settings file (stale cameraFollow removed; scannerAutoCenter and the alert switches added).
+- Help text updated.
+
+Validation: sixteen Lua 5.1 mocked regression scripts pass, including a new alerts script covering every alert type, cooldowns, exclusions and settings switches. Live game and NVDA validation of this version has not yet been done.
+
+Install with install.ps1 (backs up replaced files). Restart BAR and NVDA.

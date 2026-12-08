@@ -1,0 +1,17 @@
+BAR NVDA 0.3.23 - key priority audit against the installed game
+
+Audit: the game loads luaui/configs/hotkeys/grid_keys.txt (grid layout, qwerty; confirmed in infolog and springsettings.cfg, no uikeys.txt override). BAR's widget handler (luaui/barwidgets.lua) calls widget-registered key actions before any widget's KeyPress callin, so a game widget whose action is bound to one of the mod's keys took that key first regardless of this widget's layer. Checked in the installed test-31108 sources:
+- gui_gridmenu.lua: gridmenu_category on Z X C V returns true whenever a non-factory builder is selected. The mod's new category keys would have opened the visual grid instead.
+- cmd_comselect.lua: selectcomm on Tab returns true. The commander was selected silently; the mod's Tab never ran.
+- cmd_cycle_selected.lua: cycleselected on period and comma returns true with units selected.
+- snd_volume_osd.lua: snd_volume_increase/decrease on equal and minus return true, blocking the cursor step keys.
+- gui_camera_anchors.lua: focus_camera_anchor on F1 to F4 returns true.
+- gridmenu_key (Any+Z X C V A S D F Q W E R), stop, buildfacing, onoff, select, firestate, unit_stats, command_skip_current and the dialog close handlers return true only in particular states.
+
+Fix: the gameplay widget now claims those action names itself (widgetHandler:AddAction at its layer of -99999, which sorts ahead of every game widget) and routes the key through its own KeyPress. When the mod handles the key it is consumed, so the game widget never sees it. When the mod does not use the key in the current state (for example Escape on the map, Q, or brackets outside placement) the handler returns false and the key falls through to the game exactly as before. Chat typing is never claimed. Key releases are never claimed. Everything is released again on widget shutdown.
+
+Legacy layout note: the same claims also cover legacy_keys.txt bindings on the mod's keys (selectcomm on Ctrl+C passes through because the mod ignores Ctrl).
+
+Still passed through to the game: Enter is consumed on the map (scanner select), so chat must be opened another way; F3 to F11 are swallowed by the mod as before; F12 screenshots pass.
+
+Validation: eighteen Lua 5.1 mocked regression scripts pass, including a new key-priority script that simulates the game's action dispatch. Live check still needed.

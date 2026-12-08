@@ -1,0 +1,9 @@
+BAR NVDA 0.3.24 - B returned to the game
+
+B is no longer intercepted by the mod. In the grid layout the game binds it to the build menu's next page and to the on/off toggle for selected units (and in the legacy layout to on/off); those bindings now work as they do without the mod, so the mod also stops claiming the gridmenu_next_page and onoff actions.
+
+Build lists are opened only with the category keys: Z economy, X combat, C utility, V production. Left and Right still step through the categories, including the All list that B used to open directly.
+
+Spoken prompts and the H help no longer mention B.
+
+Validation: eighteen Lua 5.1 mocked regression scripts pass; the build, feedback, queue, grid-key and key-priority scripts were updated to open lists with category keys and to check that B falls through to the game. Live check still needed.

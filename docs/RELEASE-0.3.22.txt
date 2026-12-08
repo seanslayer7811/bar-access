@@ -1,0 +1,17 @@
+BAR NVDA 0.3.22 - build controls aligned with the game's grid menu
+
+Build categories now match BAR's default grid menu (luaui/configs/hotkeys/gridmenu_keys.txt in the installed test-31108 build):
+- Z Economy, X Combat, C Utility, V Production, B everything. Pressing a category key opens the build list for the selected builder in that category, from the map or from inside build mode, including during placement.
+- Up and Down choose an item (alphabetical, with cost and position). Left and Right still step through categories. Enter selects and searches for a legal site.
+- Units are grouped by the same customParams.unitgroup tags the game uses (energy/metal = Economy; weapon, aa, sub, emp, nuke and similar = Combat; util or unknown = Utility; builder tiers = Production). Untagged definitions fall back to role.
+- Placement: J jumps to the nearest legal site (was V). Left and right square brackets rotate the footprint, matching the game's buildfacing keys; F still rotates too.
+
+Other key changes, following game defaults where one exists:
+- Tab selects the commander (game: selectcomm). Period and comma cycle through your units (was Tab and Shift+Tab).
+- G stops the selection (game default; was X).
+- I repeats the last alert (was Z).
+- Fixed: after building or cancelling placement the map cursor step stayed at 16 units. It now returns to the previous step.
+
+Unchanged: arrows, Page Up/Down and Ctrl+Page Up/Down scanner, Home, Enter on scanner results, M move, A attack ground, L, N, P, R, S, T, H, F1, F2, plus and minus.
+
+Validation: seventeen Lua 5.1 mocked regression scripts pass, including a new grid-keys script covering category mapping, switching during placement, step restoration, J and bracket rotation, Tab/period/comma/G/I and the removal of the old C and X meanings. Live game check still needed.

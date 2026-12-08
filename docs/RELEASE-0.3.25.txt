@@ -1,0 +1,8 @@
+BAR NVDA 0.3.25 - fixed build lists per category key
+
+Each category key now opens its own fixed list and nothing moves you out of it except another category key or Escape:
+- Z economy, X combat, C utility, V production.
+- Up and Down choose within the list. Left and Right no longer change category; inside a list they just repeat the current item.
+- The combined All list has been removed.
+
+Spoken prompts and H help updated. Eighteen Lua 5.1 mocked regression scripts pass with the build, feedback and grid-key scripts updated for fixed lists. Live check still needed.
